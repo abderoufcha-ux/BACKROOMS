@@ -1,0 +1,267 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Backrooms</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Share Tech Mono', monospace;
+    height:100vh;
+    overflow:hidden;
+    background:#e9dc5a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* الخلفية */
+.background{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(0,0,0,0.08) 1px, transparent 1px),
+        #e9dc5a;
+    background-size:80px 80px;
+}
+
+/* الضوء */
+.light{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle, rgba(255,255,200,0.5), transparent 70%);
+    transition:opacity 0.05s;
+}
+
+.horror-light{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(255,255,255,0.15);
+    mix-blend-mode:overlay;
+    opacity:0;
+}
+
+/* Noise */
+.noise{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:url('https://www.transparenttextures.com/patterns/noise.png');
+    opacity:0.15;
+}
+
+/* الكرت */
+.container{
+    position:relative;
+    max-width:700px;
+    padding:30px;
+    background:rgba(255,255,180,0.85);
+    border-radius:8px;
+    box-shadow:0 0 60px rgba(0,0,0,0.6);
+    overflow-y:auto;
+    max-height:90vh;
+}
+
+/* Scroll */
+.container::-webkit-scrollbar{
+    width:6px;
+}
+.container::-webkit-scrollbar-thumb{
+    background:#888;
+}
+
+/* عناوين */
+h1{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+h2{
+    margin-top:20px;
+    margin-bottom:10px;
+    font-size:22px;
+}
+
+/* نص */
+p{
+    font-size:16px;
+    line-height:1.6;
+    margin-bottom:10px;
+}
+
+/* روابط */
+a{
+    display:block;
+    margin:5px 0;
+    color:#111;
+    text-decoration:none;
+    transition:0.2s;
+}
+
+a:hover{
+    color:red;
+    transform:translateX(5px);
+}
+
+/* صور */
+.images{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:10px;
+}
+
+.images img{
+    width:100%;
+    border-radius:6px;
+    filter:brightness(0.9);
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.images img:hover{
+    filter:brightness(1.1);
+    transform:scale(1.05);
+}
+
+/* Jump scare */
+#scare{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    pointer-events:none;
+    transition:0.2s;
+}
+
+#scare img{
+    width:300px;
+}
+
+</style>
+</head>
+
+<body onclick="startAudio()">
+
+<div class="background"></div>
+<div class="light" id="light"></div>
+<div class="horror-light" id="horrorLight"></div>
+<div class="noise"></div>
+
+<div class="container">
+    <h1>THE BACKROOMS</h1>
+
+    <p>
+        The Backrooms is a fictional horror concept describing an endless maze of empty yellow rooms,
+        filled with buzzing fluorescent lights, damp carpet, and a constant feeling of isolation.
+        The idea originated in 2019 from an anonymous post on the internet forum 4chan, where a user
+        shared an unsettling image of a yellow room along with a short, eerie description about
+        "noclipping out of reality." There is no confirmed creator, as the original post was made by
+        an unknown person, but it quickly spread across the internet and evolved into a massive horror
+        universe with multiple levels, entities, and survival theories.
+    </p>
+
+    <!-- صور -->
+    <h2>Backrooms Images</h2>
+    <div class="images">
+        <img src="https://i.ibb.co/C1B6v0m/backrooms1.jpg" alt="Backrooms Corridor">
+        <img src="https://i.ibb.co/5T27g8n/backrooms2.jpg" alt="Backrooms Yellow Room">
+        <img src="https://i.ibb.co/WsFq7nv/backrooms3.jpg" alt="Backrooms Lights">
+        <img src="https://i.ibb.co/vdzdQ9t/backrooms4.jpg" alt="Endless Backrooms Maze">
+        <img src="https://i.ibb.co/5RqhYg1/backrooms5.jpg" alt="Backrooms Hallway">
+        <img src="https://i.ibb.co/4WQwKcT/backrooms6.jpg" alt="Creepy Backrooms Space">
+        <img src="https://i.ibb.co/qm3yfpC/backrooms7.jpg" alt="Backrooms Detail">
+        <img src="https://i.ibb.co/SrZ8NgC/backrooms8.jpg" alt="Lights and Shadows Backrooms">
+        <img src="https://i.ibb.co/7YS34qz/backrooms9.jpg" alt="Vintage Backrooms Look">
+        <img src="https://i.ibb.co/2n0Vh1k/backrooms10.jpg" alt="Backrooms Ambience">
+        <img src="https://i.ibb.co/M5DYmKn/backrooms11.jpg" alt="Backrooms Level 0">
+    </div>
+
+    <!-- أفلام -->
+    <h2>Backrooms Movies</h2>
+    <a href="https://www.youtube.com/watch?v=H4dGpz6cnHo" target="_blank">The Backrooms (Found Footage)</a>
+    <a href="https://www.youtube.com/watch?v=2AN6j7Jc1g" target="_blank">Backrooms - Informational Video</a>
+    <a href="https://www.youtube.com/watch?v=8TYopk7oVqA" target="_blank">Backrooms Found Footage 2</a>
+
+    <!-- ألعاب -->
+    <h2>Backrooms Games</h2>
+    <a href="https://store.steampowered.com/app/1111210/Inside_the_Backrooms/" target="_blank">Inside the Backrooms (Steam)</a>
+    <a href="https://store.steampowered.com/app/1943950/Escape_the_Backrooms/" target="_blank">Escape the Backrooms</a>
+    <a href="https://www.roblox.com/games/21532277/Backrooms" target="_blank">Backrooms (Roblox)</a>
+
+</div>
+
+<!-- Jump scare -->
+<div id="scare">
+    <img src="https://i.imgur.com/8Q2QZ5T.png">
+</div>
+
+<!-- صوت -->
+<audio id="buzz" loop>
+    <source src="https://www.soundjay.com/electrical/sounds/electric-hum-1.mp3">
+</audio>
+
+<audio id="scream">
+    <source src="https://www.soundjay.com/human/sounds/scream-01.mp3">
+</audio>
+
+<script>
+let started = false;
+
+function startAudio(){
+    if(!started){
+        document.getElementById("buzz").play();
+        started = true;
+    }
+}
+
+/* ضوء */
+function flicker(){
+    let light = document.getElementById("light");
+    let r = Math.random();
+
+    if(r < 0.1){ light.style.opacity = 0; }
+    else if(r < 0.2){ light.style.opacity = 0.3; }
+    else{ light.style.opacity = 1; }
+
+    setTimeout(flicker, Math.random()*200);
+}
+flicker();
+
+/* وميض */
+function horrorFlash(){
+    let h = document.getElementById("horrorLight");
+    h.style.opacity = 1;
+
+    setTimeout(()=>{h.style.opacity = 0;},50);
+
+    setTimeout(horrorFlash, Math.random()*4000+2000);
+}
+horrorFlash();
+
+/* Jump scare */
+setTimeout(()=>{
+    let scare = document.getElementById("scare");
+    scare.style.opacity = 1;
+    document.getElementById("scream").play();
+
+    setTimeout(()=>{scare.style.opacity = 0;},800);
+},10000);
+
+</script>
+
+</body>
+</html>
